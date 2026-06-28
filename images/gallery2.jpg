@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="360" viewBox="0 0 500 360">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3D2E1A"/>
+      <stop offset="100%" style="stop-color:#7B5E3D"/>
+    </linearGradient>
+    <pattern id="p" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.06)"/>
+    </pattern>
+  </defs>
+  <rect width="500" height="360" fill="url(#g)"/>
+  <rect width="500" height="360" fill="url(#p)"/>
+  <text x="250" y="160" font-size="72" text-anchor="middle" dominant-baseline="middle" fill="rgba(255,255,255,0.3)">🏛️</text>
+  <text x="250" y="225" font-family="Georgia,serif" font-size="25" font-weight="600" text-anchor="middle" dominant-baseline="middle" fill="rgba(255,255,255,0.85)" letter-spacing="2">SHOWROOM INTERIOR</text>
+</svg>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dwarkadas Shamkumar | Gangakhed Branch – Premium Clothing & Sarees</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--maroon:#7B1A2E;--maroon2:#5C1220;--maroon3:#3D0B16;--gold:#C8942A;--gold2:#E8BE6A;--gold3:#F5DFA0;--cream:#FBF8F2;--warm:#F5EFE4;--white:#FFFFFF;--ink:#1A1A1A;--muted:#777;--border:#E8DFD0;--light:#FAF7F2}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#f0e8da}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+.topbar{background:var(--maroon3);color:rgba(255,255,255,.85);padding:8px 5%;font-size:.72rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.topbar-l{display:flex;align-items:center;gap:7px}
+.topbar-r{display:flex;align-items:center;gap:18px}
+.topbar-r a{color:rgba(255,255,255,.7);font-size:.88rem;transition:color .2s}
+.topbar-r a:hover{color:var(--gold2)}
+
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:82px;position:sticky;top:0;z-index:999;box-shadow:0 2px 20px rgba(0,0,0,.07);transition:box-shadow .3s}
+.nav-logo{display:flex;align-items:center;gap:13px;text-decoration:none}
+.logo-emb{width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--maroon);position:relative;flex-shrink:0}
+.logo-emb::before{content:'';position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(200,148,42,.35)}
+.logo-emb span{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold)}
+.lw .l1{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:700;color:var(--maroon);line-height:1.1;letter-spacing:.4px}
+.lw .l2{font-size:.64rem;font-weight:700;color:var(--gold);letter-spacing:1.5px;margin-top:2px}
+.lw .l3{font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:1px}
+.nmenu{display:flex;align-items:center;gap:24px;list-style:none}
+.nmenu>li>a{font-size:.78rem;font-weight:500;color:var(--ink);transition:color .2s;padding:6px 0;border-bottom:2px solid transparent;display:flex;align-items:center;gap:4px}
+.nmenu>li>a:hover,.nmenu>li>a.active{color:var(--maroon);border-color:var(--gold)}
+.drop{position:relative}
+.dmenu{position:absolute;top:calc(100% + 14px);left:0;background:var(--white);border:1px solid var(--border);min-width:190px;z-index:100;box-shadow:0 8px 32px rgba(0,0,0,.1);opacity:0;pointer-events:none;transform:translateY(8px);transition:all .22s}
+.drop:hover .dmenu{opacity:1;pointer-events:all;transform:translateY(0)}
+.dmenu a{display:block;padding:11px 18px;font-size:.76rem;border-bottom:1px solid var(--border);color:var(--ink);transition:all .15s}
+.dmenu a:last-child{border-bottom:none}
+.dmenu a:hover{background:var(--warm);color:var(--maroon);padding-left:24px}
+.nact{display:flex;align-items:center;gap:14px}
+.nibtn{color:var(--ink);font-size:.95rem;transition:color .2s;position:relative;background:none;border:none;cursor:pointer;padding:4px}
+.nibtn:hover{color:var(--maroon)}
+.cbadge{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:var(--maroon);color:var(--white);font-size:.5rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.btn-call{background:var(--maroon);color:var(--white);padding:10px 20px;font-size:.74rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;border-radius:3px;transition:background .2s;white-space:nowrap}
+.btn-call:hover{background:var(--maroon2)}
+
+.hero{position:relative;overflow:hidden}
+.swrap{display:flex;transition:transform .65s cubic-bezier(.25,.46,.45,.94)}
+.slide{min-width:100%;height:580px;position:relative;display:flex;align-items:center;background:var(--maroon3);overflow:hidden;flex-shrink:0}
+.sbg{position:absolute;inset:0;overflow:hidden}
+.sbg img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.6;transform:scale(1.04);transition:transform 8s ease}
+.slide.active .sbg img{transform:scale(1)}
+.sgrad{position:absolute;inset:0;background:linear-gradient(105deg,rgba(40,8,18,.96) 28%,rgba(40,8,18,.55) 65%,rgba(40,8,18,.12) 100%)}
+.sbody{position:relative;z-index:2;padding:0 6%;max-width:600px}
+.stag{font-size:.62rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.stag::before{content:'';width:24px;height:1px;background:var(--gold2)}
+.slide h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:700;color:var(--white);line-height:1.08;margin-bottom:14px}
+.slide h1 em{font-style:italic;color:var(--gold2)}
+.slide p{font-size:.9rem;color:rgba(255,255,255,.58);line-height:1.75;max-width:420px;margin-bottom:30px;font-weight:300}
+.sbtns{display:flex;gap:12px;flex-wrap:wrap}
+.bp{background:var(--maroon);color:var(--white);border:2px solid var(--maroon);padding:12px 26px;font-size:.74rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;border-radius:3px;transition:all .25s}
+.bp:hover{background:var(--maroon2);border-color:var(--maroon2);transform:translateY(-2px)}
+.bg{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.38);padding:12px 26px;font-size:.74rem;font-weight:500;display:inline-flex;align-items:center;gap:8px;border-radius:3px;transition:all .25s}
+.bg:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-2px)}
+.sprev,.snext{position:absolute;top:50%;z-index:10;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:var(--white);font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;backdrop-filter:blur(8px)}
+.sprev{left:22px}.snext{right:22px}
+.sprev:hover,.snext:hover{background:var(--gold);border-color:var(--gold);color:var(--maroon)}
+.sdots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .25s}
+.dot.active{background:var(--gold);width:24px;border-radius:4px}
+
+.fstrip{background:var(--white);border-bottom:1px solid var(--border)}
+.fstrip-in{display:flex;padding:0 5%;flex-wrap:wrap}
+.fi{display:flex;align-items:center;gap:13px;padding:20px 28px;border-right:1px solid var(--border);flex:1;min-width:160px}
+.fi:last-child{border-right:none}
+.fi-ico{color:var(--gold);font-size:1.4rem;flex-shrink:0}
+.fi-t{font-size:.78rem;font-weight:600;color:var(--ink)}
+.fi-s{font-size:.64rem;color:var(--muted);margin-top:1px}
+
+.ticker{background:var(--maroon);overflow:hidden;padding:11px 0}
+.ttrack{display:flex;white-space:nowrap;animation:tick 32s linear infinite}
+.ti{padding:0 26px;font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:500;flex-shrink:0}
+.ts{color:rgba(255,255,255,.3);margin-left:26px}
+
+.sec{padding:80px 5%}
+.sk{font-size:.63rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;text-align:center;margin-bottom:8px}
+.st{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:700;color:var(--ink);text-align:center;margin-bottom:10px}
+.sdiv{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:48px}
+.sdiv::before,.sdiv::after{content:'';width:50px;height:1px;background:var(--border)}
+.sdiv i{color:var(--gold);font-size:.85rem}
+
+.catsec{background:var(--white)}
+.catgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.catcard{cursor:pointer;text-align:center}
+.catimg{aspect-ratio:3/4;overflow:hidden;border-radius:5px;border:2px solid transparent;transition:border-color .25s}
+.catimg img{transition:transform .45s}
+.catcard:hover .catimg{border-color:var(--gold)}
+.catcard:hover .catimg img{transform:scale(1.07)}
+.catnm{font-size:.76rem;font-weight:500;color:var(--ink);margin-top:9px;transition:color .2s}
+.catcard:hover .catnm{color:var(--maroon)}
+.vac{text-align:center;margin-top:40px}
+.btnb{display:inline-block;border:2px solid var(--maroon);color:var(--maroon);padding:12px 38px;font-size:.76rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;border-radius:3px;transition:all .25s}
+.btnb:hover{background:var(--maroon);color:var(--white)}
+
+.offsec{background:var(--light);padding:60px 5%}
+.offgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.oc{border-radius:5px;overflow:hidden;position:relative;min-height:250px;cursor:pointer}
+.ocimg{position:absolute;inset:0}
+.ocimg img{transition:transform .5s}
+.oc:hover .ocimg img{transform:scale(1.06)}
+.ocov{position:absolute;inset:0;background:rgba(0,0,0,.52)}
+.occont{position:relative;z-index:2;padding:22px 20px;display:flex;flex-direction:column;height:100%;justify-content:flex-end}
+.otag{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px}
+.otit{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:8px}
+.odisc{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--gold2);line-height:1;margin-bottom:14px}
+.odisc small{font-size:1rem}
+.odisc p{font-size:.78rem;line-height:1.5;color:var(--gold3)}
+.bshop{display:inline-block;background:var(--maroon);color:var(--white);padding:8px 18px;font-size:.65rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;border-radius:3px;transition:background .2s}
+.oc:hover .bshop{background:var(--gold);color:var(--maroon)}
+
+.prodsec{background:var(--white)}
+.prodgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.pc{cursor:pointer}
+.pimg{aspect-ratio:3/4;overflow:hidden;border-radius:5px;border:1px solid var(--border);position:relative;transition:border-color .25s}
+.pc:hover .pimg{border-color:var(--gold)}
+.pimg img{transition:transform .5s}
+.pc:hover .pimg img{transform:scale(1.06)}
+.pwish{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;cursor:pointer;transition:all .2s;border:none}
+.pwish:hover,.pwish.active{background:var(--maroon);color:var(--white)}
+.pinf{padding:11px 2px}
+.pnm{font-size:.82rem;font-weight:500;color:var(--ink);margin-bottom:4px}
+.ppr{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--maroon)}
+.plnk{font-size:.68rem;color:var(--gold);font-weight:500;margin-top:4px;display:inline-flex;align-items:center;gap:5px;transition:color .2s}
+.plnk:hover{color:var(--maroon)}
+
+.statsec{background:linear-gradient(135deg,var(--maroon3) 0%,var(--maroon) 60%,#2A0810 100%);padding:72px 5%}
+.stgrid{display:grid;grid-template-columns:1fr 1fr 2fr 1fr;gap:40px;align-items:center}
+.stcol{display:flex;flex-direction:column;gap:40px}
+.stbox{text-align:center}
+.stico{font-size:1.6rem;color:var(--gold2);margin-bottom:10px}
+.stval{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--white);line-height:1}
+.stlbl{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:4px}
+.revbox{background:rgba(255,255,255,.05);border:1px solid rgba(200,148,42,.18);padding:36px;border-radius:5px}
+.rq{font-size:2.5rem;color:var(--gold);opacity:.35;line-height:.6;margin-bottom:14px}
+.rtxt{font-size:.9rem;color:rgba(255,255,255,.68);line-height:1.78;font-style:italic;font-weight:300;margin-bottom:18px;min-height:90px}
+.rstars{color:var(--gold);font-size:.85rem;margin-bottom:7px}
+.rauth{font-size:.74rem;color:rgba(255,255,255,.45);letter-spacing:.5px}
+.rnav{display:flex;gap:8px;margin-top:18px}
+.rnbtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(200,148,42,.28);background:transparent;color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.72rem;transition:all .2s}
+.rnbtn:hover{background:var(--gold);color:var(--maroon)}
+.rimg{border-radius:5px;overflow:hidden;height:260px}
+
+.cbar{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0 5%}
+.cbgrid{display:grid;grid-template-columns:repeat(4,1fr)}
+.cbi{display:flex;align-items:center;gap:15px;padding:22px 24px;border-right:1px solid var(--border)}
+.cbi:last-child{border-right:none}
+.cbico{width:46px;height:46px;border-radius:50%;background:var(--warm);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--maroon);flex-shrink:0}
+.cbt{font-size:.78rem;font-weight:600;color:var(--ink)}
+.cbs{font-size:.68rem;color:var(--muted);margin-top:2px}
+.cbs a{color:var(--maroon);font-weight:500}
+
+footer{background:var(--maroon3);color:rgba(255,255,255,.65)}
+.ftop{padding:60px 5% 44px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:50px}
+.fle{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--maroon);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fle span{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--gold)}
+.fl1{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--white);line-height:1.1}
+.fl2{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-top:2px}
+.fabout{font-size:.8rem;line-height:1.75;color:rgba(255,255,255,.42);margin:16px 0 22px;font-weight:300}
+.fsoc{display:flex;gap:10px}
+.fsa{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:rgba(255,255,255,.5);transition:all .2s}
+.fsa:hover{background:var(--gold);border-color:var(--gold);color:var(--maroon)}
+.fch{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);font-weight:600;margin-bottom:20px}
+.flnks{display:flex;flex-direction:column;gap:11px}
+.flnks a{font-size:.78rem;color:rgba(255,255,255,.42);transition:color .2s;font-weight:300}
+.flnks a:hover{color:var(--gold2)}
+.fclist{display:flex;flex-direction:column;gap:13px}
+.fcrow{display:flex;gap:10px;align-items:flex-start}
+.fcico{color:var(--gold);font-size:.8rem;margin-top:2px;flex-shrink:0;width:14px}
+.fcval{font-size:.77rem;color:rgba(255,255,255,.42);line-height:1.6;font-weight:300}
+.fbot{border-top:1px solid rgba(255,255,255,.07);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fcopy{font-size:.68rem;color:rgba(255,255,255,.28)}
+.fcred{font-size:.68rem;color:rgba(255,255,255,.22)}
+.fcred span{color:var(--gold)}
+
+.fwa{position:fixed;bottom:26px;right:26px;z-index:9999;width:58px;height:58px;border-radius:50%;background:#25D366;color:var(--white);font-size:1.55rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 26px rgba(37,211,102,.45);transition:transform .2s,box-shadow .2s}
+.fwa:hover{transform:scale(1.12) translateY(-3px);box-shadow:0 8px 36px rgba(37,211,102,.62)}
+
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media(max-width:1100px){.prodgrid{grid-template-columns:repeat(4,1fr)}.catgrid{grid-template-columns:repeat(4,1fr)}.stgrid{grid-template-columns:1fr 1fr;gap:28px}.rimg{display:none}.ftop{grid-template-columns:1fr 1fr;gap:36px}}
+@media(max-width:768px){.nmenu{display:none}.slide{height:480px}.offgrid{grid-template-columns:1fr 1fr}.cbgrid{grid-template-columns:1fr 1fr}.prodgrid{grid-template-columns:repeat(3,1fr)}.fstrip-in{flex-wrap:wrap}.fi{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--border)}}
+@media(max-width:520px){.catgrid,.prodgrid{grid-template-columns:repeat(2,1fr)}.offgrid{grid-template-columns:1fr}.cbgrid{grid-template-columns:1fr}.cbi{border-right:none;border-bottom:1px solid var(--border)}.stgrid{grid-template-columns:1fr 1fr}.ftop{grid-template-columns:1fr}.fbot{flex-direction:column;text-align:center}.slide h1{font-size:2.2rem}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-l"><i class="fas fa-map-marker-alt"></i>&nbsp; Main Market Road, Gangakhed, Parbhani District, Maharashtra 431514</div>
+  <div class="topbar-r">
+    <span><i class="far fa-clock"></i>&nbsp; Mon – Sun : 9:30 AM to 9:30 PM</span>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/918411961148" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</div>
+
+<nav id="mn">
+  <a href="#home" class="nav-logo">
+    <div class="logo-emb"><span>D</span></div>
+    <div class="lw">
+      <div class="l1">DWARKADAS<br>SHAMKUMAR</div>
+      <div class="l2">✦ Gangakhed Branch ✦</div>
+      <div class="l3">Since Generations</div>
+    </div>
+  </a>
+  <ul class="nmenu">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li class="drop">
+      <a href="#collections">Collections <i class="fas fa-chevron-down" style="font-size:.55rem"></i></a>
+      <div class="dmenu">
+        <a href="#collections">Bridal Sarees</a><a href="#collections">Paithani Sarees</a>
+        <a href="#collections">Silk Sarees</a><a href="#collections">Cotton Sarees</a>
+        <a href="#collections">Women's Fashion</a><a href="#collections">Men's Fashion</a>
+        <a href="#collections">Kids Wear</a>
+      </div>
+    </li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nact">
+    <button class="nibtn"><i class="fas fa-search"></i></button>
+    <button class="nibtn"><i class="far fa-heart"></i></button>
+    <button class="nibtn" style="position:relative"><i class="fas fa-shopping-bag"></i><span class="cbadge">3</span></button>
+    <a href="tel:+918411961148" class="btn-call"><i class="fas fa-phone"></i> Call Now</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="swrap" id="sw">
+    <div class="slide active">
+      <div class="sbg"><img src="images/hero1.jpg" alt="Hero"/></div>
+      <div class="sgrad"></div>
+      <div class="sbody">
+        <div class="stag">Fashion for the Entire Family</div>
+        <h1>Celebrate Every<br><em>Moment in Style</em></h1>
+        <p>Premium Sarees, Men's Wear, Women's Wear &amp; Kids Collection at Affordable Prices.</p>
+        <div class="sbtns">
+          <a href="#collections" class="bp"><i class="fas fa-shopping-bag"></i> Shop Collection</a>
+          <a href="https://wa.me/918411961148" class="bg" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          <a href="tel:+918411961148" class="bg"><i class="fas fa-phone"></i> Call Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="sbg"><img src="images/hero2.jpg" alt="Bridal"/></div>
+      <div class="sgrad"></div>
+      <div class="sbody">
+        <div class="stag">New Bridal Collection 2025</div>
+        <h1>Your Wedding<br><em>Deserves the Best</em></h1>
+        <p>Authentic Paithani, Pure Silk &amp; Designer Bridal Sarees — Direct from the Mill to Gangakhed.</p>
+        <div class="sbtns">
+          <a href="#collections" class="bp"><i class="fas fa-shopping-bag"></i> Bridal Collection</a>
+          <a href="https://wa.me/918411961148" class="bg" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="sbg"><img src="images/hero3.jpg" alt="Festival Sale"/></div>
+      <div class="sgrad"></div>
+      <div class="sbody">
+        <div class="stag">Weekend Festival Sale</div>
+        <h1>साडी मध्ये दोन<br><em>फक्त ₹1,999</em></h1>
+        <p>Limited time offer on Paithani &amp; Silk Sarees. Visit our Gangakhed showroom today!</p>
+        <div class="sbtns">
+          <a href="#offers" class="bp"><i class="fas fa-tag"></i> View Offers</a>
+          <a href="tel:+918411961148" class="bg"><i class="fas fa-phone"></i> Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="sprev" onclick="chSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+  <button class="snext" onclick="chSlide(1)"><i class="fas fa-chevron-right"></i></button>
+  <div class="sdots" id="sdots">
+    <div class="dot active" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+  </div>
+</section>
+
+<div class="fstrip">
+  <div class="fstrip-in">
+    <div class="fi"><div class="fi-ico"><i class="fas fa-gem"></i></div><div><div class="fi-t">Premium Quality</div><div class="fi-s">Handpicked with care</div></div></div>
+    <div class="fi"><div class="fi-ico"><i class="fas fa-tags"></i></div><div><div class="fi-t">Affordable Prices</div><div class="fi-s">Best value for money</div></div></div>
+    <div class="fi"><div class="fi-ico"><i class="fas fa-layer-group"></i></div><div><div class="fi-t">Huge Collection</div><div class="fi-s">Something for everyone</div></div></div>
+    <div class="fi"><div class="fi-ico"><i class="fas fa-users"></i></div><div><div class="fi-t">Trusted by Thousands</div><div class="fi-s">Generations of trust</div></div></div>
+    <div class="fi"><div class="fi-ico"><i class="fas fa-hands-helping"></i></div><div><div class="fi-t">Friendly Staff</div><div class="fi-s">Personalized service</div></div></div>
+    <div class="fi"><div class="fi-ico"><i class="fas fa-ring"></i></div><div><div class="fi-t">Bridal Specialists</div><div class="fi-s">Make your day perfect</div></div></div>
+  </div>
+</div>
+
+<div class="ticker"><div class="ttrack">
+  <span class="ti">Paithani Sarees<span class="ts">◆</span></span><span class="ti">Pure Silk Collection<span class="ts">◆</span></span>
+  <span class="ti">Bridal Lehengas<span class="ts">◆</span></span><span class="ti">Designer Kurtis<span class="ts">◆</span></span>
+  <span class="ti">Men's Sherwanis<span class="ts">◆</span></span><span class="ti">Kids Ethnic Wear<span class="ts">◆</span></span>
+  <span class="ti">Wedding Combos<span class="ts">◆</span></span><span class="ti">Festival Specials<span class="ts">◆</span></span>
+  <span class="ti">Paithani Sarees<span class="ts">◆</span></span><span class="ti">Pure Silk Collection<span class="ts">◆</span></span>
+  <span class="ti">Bridal Lehengas<span class="ts">◆</span></span><span class="ti">Designer Kurtis<span class="ts">◆</span></span>
+  <span class="ti">Men's Sherwanis<span class="ts">◆</span></span><span class="ti">Kids Ethnic Wear<span class="ts">◆</span></span>
+  <span class="ti">Wedding Combos<span class="ts">◆</span></span><span class="ti">Festival Specials<span class="ts">◆</span></span>
+</div></div>
+
+<section class="catsec sec" id="collections">
+  <div class="sk">Shop by Category</div>
+  <div class="st">Explore Our Collections</div>
+  <div class="sdiv"><i class="fas fa-leaf"></i></div>
+  <div class="catgrid">
+    <div class="catcard"><div class="catimg"><img src="images/cat-bridal.jpg" alt="Bridal"/></div><div class="catnm">Bridal Sarees</div></div>
+    <div class="catcard"><div class="catimg"><img src="images/cat-paithani.jpg" alt="Paithani"/></div><div class="catnm">Paithani Sarees</div></div>
+    <div class="catcard"><div class="catimg"><img src="images/cat-silk.jpg" alt="Silk"/></div><div class="catnm">Silk Sarees</div></div>
+    <div class="catcard"><div class="catimg"><img src="images/cat-cotton.jpg" alt="Cotton"/></div><div class="catnm">Cotton Sarees</div></div>
+    <div class="catcard"><div class="catimg"><img src="images/cat-women.jpg" alt="Women"/></div><div class="catnm">Women's Fashion</div></div>
+    <div class="catcard"><div class="catimg"><img src="images/cat-men.jpg" alt="Men"/></div><div class="catnm">Men's Fashion</div></div>
+    <div class="catcard"><div class="catimg"><img src="images/cat-kids.jpg" alt="Kids"/></div><div class="catnm">Kids Wear</div></div>
+    <div class="catcard"><div class="catimg"><img src="images/cat-festive.jpg" alt="Festive"/></div><div class="catnm">Festive Collection</div></div>
+  </div>
+  <div class="vac"><a href="https://wa.me/918411961148?text=Show%20me%20all%20collections!" class="btnb" target="_blank">View All Collections</a></div>
+</section>
+
+<section class="offsec" id="offers">
+  <div class="offgrid">
+    <div class="oc"><div class="ocimg"><img src="images/offer-wedding.jpg" alt="Wedding"/></div><div class="ocov"></div><div class="occont"><div class="otag">Wedding Season</div><div class="otit">Bridal Trousseau Special Offer</div><div class="odisc">UP TO<br><span style="font-size:3rem">20%</span><small> off</small></div><a href="https://wa.me/918411961148?text=Bridal%20offer%20details?" class="bshop" target="_blank">Shop Now</a></div></div>
+    <div class="oc"><div class="ocimg"><img src="images/offer-diwali.jpg" alt="Diwali"/></div><div class="ocov"></div><div class="occont"><div class="otag">Festive Sale</div><div class="otit">Diwali &amp; Festive Mega Sale</div><div class="odisc">FLAT <span style="font-size:3rem">15%</span><small> off</small></div><a href="https://wa.me/918411961148?text=Diwali%20offer%20details?" class="bshop" target="_blank">Shop Now</a></div></div>
+    <div class="oc"><div class="ocimg"><img src="images/offer-family.jpg" alt="Family"/></div><div class="ocov"></div><div class="occont"><div class="otag">Family Offer</div><div class="otit">Buy More Save More</div><div class="odisc"><span style="font-size:2.6rem">3+1</span><br>FREE<br><p>on select items</p></div><a href="https://wa.me/918411961148?text=Family%20offer%20details?" class="bshop" target="_blank">Shop Now</a></div></div>
+    <div class="oc"><div class="ocimg"><img src="images/offer-weekend.jpg" alt="Weekend"/></div><div class="ocov"></div><div class="occont"><div class="otag">Weekend Special</div><div class="otit">Saturday Saree Edit</div><div class="odisc"><p style="font-size:.9rem;line-height:1.55">Special prices on<br>Paithani, Banarasi<br>&amp; Cotton Sarees</p></div><a href="https://wa.me/918411961148?text=Weekend%20offer%20details?" class="bshop" target="_blank">Shop Now</a></div></div>
+  </div>
+</section>
+
+<section class="prodsec sec" id="gallery">
+  <div class="sk">Curated for You</div>
+  <div class="st">Featured Collection</div>
+  <div class="sdiv"><i class="fas fa-leaf"></i></div>
+  <div class="prodgrid">
+    <div class="pc"><div class="pimg"><img src="images/prod1.jpg" alt="Kanjivaram"/><button class="pwish" onclick="tw(this)"><i class="far fa-heart"></i></button></div><div class="pinf"><div class="pnm">Kanjivaram Silk Saree</div><div class="ppr">₹4,999</div><a href="https://wa.me/918411961148?text=Kanjivaram%20Silk%20Saree?" class="plnk" target="_blank">View Details <i class="fas fa-arrow-right" style="font-size:.6rem"></i></a></div></div>
+    <div class="pc"><div class="pimg"><img src="images/prod2.jpg" alt="Paithani"/><button class="pwish" onclick="tw(this)"><i class="far fa-heart"></i></button></div><div class="pinf"><div class="pnm">Paithani Silk Saree</div><div class="ppr">₹6,999</div><a href="https://wa.me/918411961148?text=Paithani%20Silk%20Saree?" class="plnk" target="_blank">View Details <i class="fas fa-arrow-right" style="font-size:.6rem"></i></a></div></div>
+    <div class="pc"><div class="pimg"><img src="images/prod3.jpg" alt="Banarasi"/><button class="pwish" onclick="tw(this)"><i class="far fa-heart"></i></button></div><div class="pinf"><div class="pnm">Banarasi Silk Saree</div><div class="ppr">₹5,499</div><a href="https://wa.me/918411961148?text=Banarasi%20Silk%20Saree?" class="plnk" target="_blank">View Details <i class="fas fa-arrow-right" style="font-size:.6rem"></i></a></div></div>
+    <div class="pc"><div class="pimg"><img src="images/prod4.jpg" alt="Cotton"/><button class="pwish" onclick="tw(this)"><i class="far fa-heart"></i></button></div><div class="pinf"><div class="pnm">Cotton Silk Saree</div><div class="ppr">₹2,199</div><a href="https://wa.me/918411961148?text=Cotton%20Silk%20Saree?" class="plnk" target="_blank">View Details <i class="fas fa-arrow-right" style="font-size:.6rem"></i></a></div></div>
+    <div class="pc"><div class="pimg"><img src="images/prod5.jpg" alt="Lehenga"/><button class="pwish" onclick="tw(this)"><i class="far fa-heart"></i></button></div><div class="pinf"><div class="pnm">Designer Lehenga</div><div class="ppr">₹8,999</div><a href="https://wa.me/918411961148?text=Designer%20Lehenga?" class="plnk" target="_blank">View Details <i class="fas fa-arrow-right" style="font-size:.6rem"></i></a></div></div>
+    <div class="pc"><div class="pimg"><img src="images/prod6.jpg" alt="Sherwani"/><button class="pwish" onclick="tw(this)"><i class="far fa-heart"></i></button></div><div class="pinf"><div class="pnm">Sherwani Set</div><div class="ppr">₹7,499</div><a href="https://wa.me/918411961148?text=Sherwani%20Set?" class="plnk" target="_blank">View Details <i class="fas fa-arrow-right" style="font-size:.6rem"></i></a></div></div>
+  </div>
+  <div class="vac" style="margin-top:44px"><a href="https://wa.me/918411961148?text=Show%20me%20all%20products!" class="btnb" target="_blank">View All Products</a></div>
+</section>
+
+<section class="statsec" id="reviews">
+  <div class="stgrid">
+    <div class="stcol">
+      <div class="stbox"><div class="stico"><i class="fas fa-award"></i></div><div class="stval">25+</div><div class="stlbl">Years of Trust</div></div>
+      <div class="stbox"><div class="stico"><i class="fas fa-box-open"></i></div><div class="stval">50,000+</div><div class="stlbl">Products Sold</div></div>
+    </div>
+    <div class="stcol">
+      <div class="stbox"><div class="stico"><i class="fas fa-smile"></i></div><div class="stval">10,000+</div><div class="stlbl">Happy Customers</div></div>
+      <div class="stbox"><div class="stico"><i class="fas fa-check-circle"></i></div><div class="stval">100%</div><div class="stlbl">Quality Assured</div></div>
+    </div>
+    <div class="revbox">
+      <div class="rq"><i class="fas fa-quote-left"></i></div>
+      <div id="rt" class="rtxt">"Their Paithani collection is unmatched. The staff helped me choose the perfect saree for my daughter's wedding. Highly recommended — Gangakhed's best shop!"</div>
+      <div class="rstars">★★★★★</div>
+      <div id="ra" class="rauth">— Meera Joshi, Festival Shopper, Gangakhed</div>
+      <div class="rnav">
+        <button class="rnbtn" onclick="pR()"><i class="fas fa-chevron-left"></i></button>
+        <button class="rnbtn" onclick="nR()"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="rimg"><img src="images/review-lady.jpg" alt="Customer"/></div>
+  </div>
+</section>
+
+<div class="cbar" id="contact">
+  <div class="cbgrid">
+    <div class="cbi"><div class="cbico"><i class="fab fa-whatsapp" style="color:#25D366;font-size:1.2rem"></i></div><div><div class="cbt">WhatsApp Us</div><div class="cbs"><a href="https://wa.me/918411961148" target="_blank">Quick response</a></div></div></div>
+    <div class="cbi"><div class="cbico"><i class="fas fa-phone"></i></div><div><div class="cbt">Call Us</div><div class="cbs"><a href="tel:+918411961148">+91 84119 61148</a></div></div></div>
+    <div class="cbi"><div class="cbico"><i class="fas fa-map-marker-alt"></i></div><div><div class="cbt">Visit Our Store</div><div class="cbs"><a href="https://maps.google.com/?q=Gangakhed+Maharashtra" target="_blank">Get directions</a></div></div></div>
+    <div class="cbi"><div class="cbico"><i class="fab fa-instagram" style="color:#E1306C;font-size:1.2rem"></i></div><div><div class="cbt">Follow Us</div><div class="cbs"><a href="#">Stay updated</a></div></div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="ftop">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div class="fle"><span>D</span></div>
+        <div><div class="fl1">DWARKADAS<br>SHAMKUMAR</div><div class="fl2">Gangakhed Branch</div></div>
+      </div>
+      <p class="fabout">A trusted family destination for bridal sarees, Paithani, silk, cotton &amp; festive wear for men, women and kids in Gangakhed, Parbhani District.</p>
+      <div class="fsoc">
+        <a href="#" class="fsa"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="fsa"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/918411961148" class="fsa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="fsa"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="fch">Quick Links</div>
+      <div class="flnks"><a href="#home">Home</a><a href="#about">About Us</a><a href="#collections">Collections</a><a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+    </div>
+    <div>
+      <div class="fch">Categories</div>
+      <div class="flnks"><a href="#collections">Bridal Sarees</a><a href="#collections">Paithani Sarees</a><a href="#collections">Silk Sarees</a><a href="#collections">Cotton Sarees</a><a href="#collections">Women's Fashion</a><a href="#collections">Men's Fashion</a><a href="#collections">Kids Wear</a></div>
+    </div>
+    <div>
+      <div class="fch">Contact Us</div>
+      <div class="fclist">
+        <div class="fcrow"><div class="fcico"><i class="fas fa-map-marker-alt"></i></div><div class="fcval">Main Market Road, Gangakhed, Parbhani District, Maharashtra 431514</div></div>
+        <div class="fcrow"><div class="fcico"><i class="fas fa-phone"></i></div><div class="fcval">+91 84119 61148</div></div>
+        <div class="fcrow"><div class="fcico"><i class="far fa-envelope"></i></div><div class="fcval">hello@dwarkadasshankumar.in</div></div>
+        <div class="fcrow"><div class="fcico"><i class="far fa-clock"></i></div><div class="fcval">Mon – Sun : 9:30 AM to 9:30 PM</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fcopy">© 2024 Dwarkadas Shamkumar — Gangakhed Branch. All rights reserved.</div>
+    <div class="fcred">Designed with <span>♥</span> for our customers</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/918411961148?text=Hello!%20Enquiry%20from%20website." class="fwa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+var c=0,tot=3,tmr;
+var sw=document.getElementById('sw');
+var sls=document.querySelectorAll('.slide');
+var dts=document.querySelectorAll('.dot');
+function upd(){sw.style.transform='translateX(-'+c*100+'%)';sls.forEach(function(s,i){s.classList.toggle('active',i===c)});dts.forEach(function(d,i){d.classList.toggle('active',i===c)})}
+function chSlide(d){c=(c+d+tot)%tot;upd();rst()}
+function goSlide(n){c=n;upd();rst()}
+function rst(){clearInterval(tmr);tmr=setInterval(function(){chSlide(1)},4500)}
+tmr=setInterval(function(){chSlide(1)},4500);
+
+var revs=[
+  {t:'"Their Paithani collection is unmatched. The staff helped me choose the perfect saree for my daughter\'s wedding. Highly recommended — Gangakhed\'s best shop!"',a:'— Meera Joshi, Festival Shopper, Gangakhed'},
+  {t:'"Best saree shop in Gangakhed! Amazing quality and very affordable prices. We buy all our festival clothes from here every year."',a:'— Priya Deshmukh, Gangakhed'},
+  {t:'"Got my complete bridal trousseau from Dwarkadas Shamkumar Gangakhed. The variety is incredible and the staff is so helpful!"',a:'— Sunita Patil, Parbhani'},
+];
+var ri=0;
+function nR(){ri=(ri+1)%revs.length;ur()}
+function pR(){ri=(ri-1+revs.length)%revs.length;ur()}
+function ur(){document.getElementById('rt').textContent=revs[ri].t;document.getElementById('ra').textContent=revs[ri].a}
+
+function tw(b){var i=b.querySelector('i');i.classList.toggle('far');i.classList.toggle('fas');b.classList.toggle('active')}
+
+window.addEventListener('scroll',function(){document.getElementById('mn').style.boxShadow=window.scrollY>60?'0 4px 30px rgba(0,0,0,.13)':'0 2px 20px rgba(0,0,0,.07)'});
+</script>
+</body>
+</html>
